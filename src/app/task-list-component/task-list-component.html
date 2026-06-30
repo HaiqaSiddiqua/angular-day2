@@ -1,0 +1,19 @@
+<input [(ngModel)]="newTaskTitle" placeholder="New task title" />
+
+<select [(ngModel)]="newTaskPriority">
+  <option value="Low">Low</option>
+  <option value="Medium">Medium</option>
+  <option value="High">High</option>
+</select>
+
+<button (click)="addTask()">Add Task</button>
+
+
+
+@if (tasks.length > 0) {
+  @for (task of tasks; track task.id) {
+    <app-task-item-component [task]="task" (toggleComplete)="onToggleComplete($event)"  />
+  }
+} @else {
+  <p>No tasks yet. Add one to get started!</p>
+}

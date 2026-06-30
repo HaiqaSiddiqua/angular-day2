@@ -1,0 +1,15 @@
+<span>&nbsp;</span>
+<div class="task-item">
+  <input type="checkbox" [checked]="task.completed" (change)="onToggle()" />
+  <span>{{ task.title }}</span>
+  <!-- add space -->
+  <span>&nbsp;</span>
+  <span class="priority"> | Priority:{{ task.priority }}</span>
+</div>
+
+<li (click)="onToggle()">
+  @if(task.completed)
+  {
+    <span>[Completed]</span>
+  }
+</li>

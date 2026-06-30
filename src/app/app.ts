@@ -1,13 +1,15 @@
 import { Component } from '@angular/core';
+import { TaskListComponent } from './task-list-component/task-list-component'; // adjust path to match your actual file name
 
 @Component({
   selector: 'app-root',
   standalone: true,
+  imports: [TaskListComponent],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
 export class App {
-  name: string = 'Haiqa';       // your name here
+  name: string = 'Haiqa';     
   role: string = 'Developer';
   currentHour: number = new Date().getHours();
 
